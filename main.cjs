@@ -22,6 +22,8 @@ const mediaTokens=new Map();
 const localFiles=new Map();
 const preview = process.argv.includes('--preview');
 const smoke = process.argv.includes('--smoke');
+const smokeTrace=stage=>{if(smoke)require('node:fs').appendFileSync(path.join(__dirname,'smoke-trace.log'),stage+'\n');};
+smokeTrace('main-loaded');
 if (smoke || preview) app.setPath('userData', path.join(__dirname, 'test-profile'));
 let win, child, base, apiKey, starting, settings, password = '', engineError = '', generation = 0;
 let registering=false;
@@ -322,6 +324,7 @@ async function createWindow() {
   if(!smoke)win.show();
 }
 app.whenReady().then(async()=>{
+  smokeTrace('app-ready');
   protocol.handle('soul-audio',async req=>{
     const url=new URL(req.url),file=mediaTokens.get(url.pathname.slice(1));
     if(url.hostname!=='track'||!file)return new Response('Not found',{status:404});
@@ -334,6 +337,7 @@ app.whenReady().then(async()=>{
   soundcloud=createYouTube({toolsDir:path.join(__dirname,'tools'),dataDir:dataDir(),downloadRoot:()=>settings.downloads,nodePath:process.execPath,provider:'soundcloud'});
   await soundcloud.init();
   await createWindow();
+  smokeTrace('window-loaded');
   if(!preview&&!smoke){
     try{browserBridge=await startBrowserBridge({...browserBridgeConfig,enqueue:id=>youtube.downloadVideo(id)});}
     catch(error){await dialog.showMessageBox(win,{type:'warning',message:'La conexión con la extensión de Chrome no está disponible.',detail:error.code==='EADDRINUSE'?'El puerto local 17849 está ocupado. Cierra la otra instancia o aplicación y reinicia SoulMate.':error.message});}
@@ -352,6 +356,7 @@ app.whenReady().then(async()=>{
         const testSecret='SMOKE-'+randomBytes(8).toString('hex');
         if(safeStorage.decryptString(safeStorage.encryptString(testSecret))!==testSecret)throw Error('Cifrado no disponible');
       }
+      smokeTrace('checking-interface');
       await sleep(1000);
       if(!preview) await win.webContents.executeJavaScript(`(async()=>{state.status=await api('status');renderStatus();})()`);
       const checks=[];
@@ -365,7 +370,7 @@ app.whenReady().then(async()=>{
           const audio=document.querySelector('#mini-audio');
           audio.muted=true;audio.src='soul-audio://track/test-audio';
           const decoded=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('audio timeout')),6000);audio.addEventListener('loadedmetadata',()=>{clearTimeout(timer);resolve(audio.duration);},{once:true});audio.addEventListener('error',()=>{clearTimeout(timer);reject(Error('audio decode failed'));},{once:true});audio.load();});
-          await audio.play();
+          await Promise.race([audio.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('audio playback timeout')),10000))]);
           const slider=document.querySelector('#mini-seek');
           slider.value='750';slider.dispatchEvent(new Event('input'));
           audio.dispatchEvent(new Event('timeupdate'));
