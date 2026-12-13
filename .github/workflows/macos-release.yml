@@ -37,5 +37,6 @@ jobs:
             release/*.dmg.sha256
             release/native-check-*.json
             release/native-tests-*.log
+            release/native-ui-*.log
           if-no-files-found: error
           retention-days: 7

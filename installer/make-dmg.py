@@ -33,7 +33,15 @@ def main():
   if tests.returncode:print(tests.stderr,flush=True);raise SystemExit('Native tests failed: '+str(tests.returncode))
   run(sys.executable,'-m','unittest','discover','-s',ROOT/'test','-p','test_*.py')
   binary=app/'Contents/MacOS/SoulMate'
-  result=run(binary,'--smoke','--preview',cwd=stage,timeout=120)
+  process=subprocess.Popen([str(binary),'--smoke','--preview','--disable-gpu'],cwd=stage,env={**os.environ,'ELECTRON_ENABLE_LOGGING':'1','ELECTRON_ENABLE_STACK_DUMPING':'1'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  try:stdout,stderr=process.communicate(timeout=90)
+  except subprocess.TimeoutExpired:
+   process.kill();stdout,stderr=process.communicate();(output/f'native-ui-{a.arch}.log').write_text(stdout+'\n'+stderr)
+   error=resources/'smoke-error.txt'
+   if error.exists():print(error.read_text(),flush=True)
+   print(stderr,flush=True);raise SystemExit('Native UI timed out')
+  (output/f'native-ui-{a.arch}.log').write_text(stdout+'\n'+stderr)
+  if process.returncode:print(stderr,flush=True)
   report=resources/'smoke-preview.json'
   if not report.exists() or not json.loads(report.read_text())['ok']:
    error=resources/'smoke-error.txt';raise SystemExit(error.read_text() if error.exists() else 'Native UI smoke report missing')

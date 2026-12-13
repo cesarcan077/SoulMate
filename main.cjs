@@ -54,7 +54,7 @@ const uiURL = pathToFileURL(path.join(__dirname, 'ui/index.html')).href;
 app.setName('SoulMate');
 // Keep the existing profile so the rename preserves credentials, queues and history.
 if(!smoke&&!preview)app.setPath('userData',path.join(app.getPath('appData'),'Soul Modern'));
-app.setAppUserModelId('local.soulmate.desktop');
+if(process.platform==='win32')app.setAppUserModelId('local.soulmate.desktop');
 if (!app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', (_event,argv) => { if(win) { win.restore(); win.focus(); if(argv.includes('--reload-interface'))win.webContents.reload(); } });
 const dataDir = () => app.getPath('userData');
@@ -514,7 +514,7 @@ app.whenReady().then(async()=>{
       app.quit();
     }catch(e){await fs.writeFile(path.join(__dirname,'smoke-error.txt'),e.stack);app.quit();}
   }
-}).catch(async e=>{await dialog.showMessageBox({type:'error',message:'SoulMate no pudo arrancar',detail:e.message});app.quit();});
+}).catch(async e=>{if(smoke){await fs.writeFile(path.join(__dirname,'smoke-error.txt'),e.stack||e.message);app.exit(1);return;}await dialog.showMessageBox({type:'error',message:'SoulMate no pudo arrancar',detail:e.message});app.quit();});
 let quitting=false;
 app.on('before-quit',event=>{if(quitting)return;event.preventDefault();quitting=true;browserBridge?.close();youtube?.stop();soundcloud?.stop();stopEngine().finally(()=>app.quit());});
 app.on('window-all-closed',()=>app.quit());
