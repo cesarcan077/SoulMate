@@ -16,10 +16,12 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      GODEBUG: http2client=0
     steps:
       - name: Fetch and verify native DMGs
         run: |
-          gh run download '${{ inputs.run_id }}' --pattern 'SoulMate-macOS-*' --dir artifacts
+          gh run download "$RUN_ID" --pattern 'SoulMate-macOS-*' --dir artifacts
           mkdir files
           python3 - <<'PY'
           import hashlib,json,shutil
@@ -35,11 +37,27 @@ jobs:
                   assert stream.read(4)==b'koly'
               shutil.copy2(dmg,Path('files')/dmg.name)
           PY
-      - name: Upload packages to existing draft release
+      - name: Upload packages and checksums to existing draft release
         run: |
-          gh release upload v1.0.0 files/*.dmg --clobber
-          gh release download v1.0.0 --pattern 'SoulMate-1.0-Setup.exe' --dir files
-          cd files
-          sha256sum *.exe *.dmg > SHA256SUMS.txt
-          cat SHA256SUMS.txt
-          gh release upload v1.0.0 SHA256SUMS.txt --clobber
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          repo=os.environ['GH_REPO']
+          def api(path): return json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/'+path]))
+          release=next(r for r in api('releases') if r['tag_name']=='v1.0.0')
+          assets=api('releases/'+str(release['id'])+'/assets')
+          for file in Path('files').glob('*.dmg'):
+              digest='sha256:'+hashlib.sha256(file.read_bytes()).hexdigest()
+              if not any(a['name']==file.name and a.get('digest')==digest and a['state']=='uploaded' for a in assets):
+                  subprocess.run(['gh','release','upload','v1.0.0',str(file),'--clobber'],check=True)
+          assets=api('releases/'+str(release['id'])+'/assets')
+          expected=['SoulMate-1.0-Setup.exe','SoulMate-1.0-macOS-arm64.dmg','SoulMate-1.0-macOS-x64.dmg']
+          lines=[]
+          for name in expected:
+              asset=next(a for a in assets if a['name']==name)
+              assert asset['state']=='uploaded' and asset['size']>0 and asset['digest'].startswith('sha256:')
+              lines.append(asset['digest'][7:]+'  '+name)
+          checksum=Path('files/SHA256SUMS.txt');checksum.write_text('\n'.join(lines)+'\n')
+          print(checksum.read_text())
+          subprocess.run(['gh','release','upload','v1.0.0',str(checksum),'--clobber'],check=True)
+          PY
