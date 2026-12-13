@@ -1,0 +1,45 @@
+name: Upload verified release packages
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful native build run
+        required: true
+        default: '49168866364'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fetch and verify native DMGs
+        run: |
+          gh run download '${{ inputs.run_id }}' --pattern 'SoulMate-macOS-*' --dir artifacts
+          mkdir files
+          python3 - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          for arch in ['arm64','x64']:
+              root=Path('artifacts')/('SoulMate-macOS-'+arch)
+              report=json.loads((root/('native-check-'+arch+'.json')).read_text())
+              assert report['native_tools'] and report['unit_tests'] and report['native_ui_smoke'] and not report['private_media_included']
+              dmg=root/('SoulMate-1.0-macOS-'+arch+'.dmg')
+              assert hashlib.sha256(dmg.read_bytes()).hexdigest()==dmg.with_suffix('.dmg.sha256').read_text().split()[0]
+              with dmg.open('rb') as stream:
+                  stream.seek(-512,2)
+                  assert stream.read(4)==b'koly'
+              shutil.copy2(dmg,Path('files')/dmg.name)
+          PY
+      - name: Upload packages to existing draft release
+        run: |
+          gh release upload v1.0.0 files/*.dmg --clobber
+          gh release download v1.0.0 --pattern 'SoulMate-1.0-Setup.exe' --dir files
+          cd files
+          sha256sum *.exe *.dmg > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload v1.0.0 SHA256SUMS.txt --clobber
