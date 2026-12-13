@@ -1,3 +1,4 @@
+const {executable}=require('../platform.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {soundCloudURL,soundCloudTarget,soundCloudTracks}=require('../soundcloud.cjs');
@@ -9,7 +10,7 @@ test('SoundCloud accepts canonical track links and rejects unrelated or credenti
  const tracks=soundCloudTracks({entries:[{id:'123',title:'Song',uploader:'Artist',duration:90},{id:'456',availability:'premium_only'},{id:'https://evil.test'}]});assert.equal(tracks.length,1);assert.equal(tracks[0].channel,'Artist');assert.equal(tracks[0].url,'https://api.soundcloud.com/tracks/123');
 });
 test('SoundCloud service queues MP3, completes, restores history and clears entries without deleting files',async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-sc-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(path.join(root,'ffmpeg.exe'),'fixture');
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-sc-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(executable(root,'ffmpeg'),'fixture');
  const output=path.join(root,'SoundCloud','Song [123].mp3');let conversionArgs;
  const options={toolsDir:root,dataDir:root,downloadRoot:()=>root,nodePath:process.execPath,provider:'soundcloud',toolRunner:(args,{onLine})=>({child:{exitCode:0},promise:(async()=>{if(args.includes('--skip-download'))return JSON.stringify({entries:[{id:'123',title:'Song',uploader:'Artist'}]});conversionArgs=args;await fs.writeFile(output,'mock audio');onLine('SM_FILE:'+JSON.stringify(output));return '';})()})};
  const service=createYouTube(options);await service.init();await assert.rejects(service.download('999'),/resultados/);await service.search('Song Artist',5);const job=await service.download('123');
@@ -25,7 +26,7 @@ test('YouTube search and job identification remain separate from SoundCloud',asy
 });
 
 test('browser enqueue resolves metadata for the exact video without a search or playlist',async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-browser-video-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(path.join(root,'ffmpeg.exe'),'fixture');const argsSeen=[];
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-browser-video-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(executable(root,'ffmpeg'),'fixture');const argsSeen=[];
  const service=createYouTube({toolsDir:root,dataDir:root,downloadRoot:()=>root,nodePath:process.execPath,toolRunner:(args)=>{argsSeen.push(args);return {child:{exitCode:0},promise:Promise.resolve(args.includes('--skip-download')?JSON.stringify({id:'abcdefghijk',title:'Exact video'}):'')};}});
  await assert.rejects(service.downloadVideo('invalid'),/no válido/);const job=await service.downloadVideo('abcdefghijk');assert.equal(job.videoId,'abcdefghijk');assert.equal(job.title,'Exact video');assert.equal(argsSeen[0].at(-1),'https://www.youtube.com/watch?v=abcdefghijk');assert.equal(argsSeen[0].includes('--skip-download'),true);
  for(let i=0;i<100&&!job.state.includes('Completed');i++)await new Promise(r=>setTimeout(r,10));
@@ -39,7 +40,7 @@ test('YouTube returns only the selected kind and registers playlists for opening
 });
 
 test('YouTube jobs save title-only MP3 names and keep matching titles separate',async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-yt-names-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(path.join(root,'ffmpeg.exe'),'fixture');const templates=[];
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-yt-names-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(executable(root,'ffmpeg'),'fixture');const templates=[];
  const service=createYouTube({toolsDir:root,dataDir:root,downloadRoot:()=>root,nodePath:process.execPath,toolRunner:(args,{onLine})=>({child:{exitCode:0},promise:(async()=>{
   if(args.includes('--skip-download'))return JSON.stringify({entries:[{id:'abcdefghijk',title:'Same title'},{id:'ZYXWVUTSRQP',title:'Same title'}]});
   templates.push(args[args.indexOf('--output')+1]);const output=path.join(args[args.indexOf('--paths')+1],'Same title.mp3');await fs.writeFile(output,args.at(-1));onLine('SM_FILE:'+JSON.stringify(output));return '';
