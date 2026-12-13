@@ -34,3 +34,5 @@ tools/*
 !tools/*LICENSE*
 !tools/*README*
 .DS_Store
+
+demo-output/

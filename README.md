@@ -12,6 +12,35 @@ Cliente de música de escritorio creado por **GRIFFIX**, con interfaz azul y una
 
 En Mac, abre el DMG y arrastra SoulMate a Aplicaciones. Las versiones Mac son experimentales: han pasado pruebas nativas en GitHub Actions y siguen pendientes de validación en equipos de usuarios. Los paquetes no tienen firma comercial de Windows ni Developer ID/notarización de Apple; el sistema puede advertirlo o bloquear su primera apertura.
 
+## SoulMate en 30 segundos
+
+[![Demostración de SoulMate: búsqueda, lista automática y reproductor](docs/media/soulmate-demo.gif)](docs/media/soulmate-demo.mp4)
+
+[Ver o descargar el vídeo MP4](docs/media/soulmate-demo.mp4). Demostración sin sonido con **datos ficticios**: no se descargan canciones reales.
+
+<details>
+<summary>Ver las tres capturas de la aplicación</summary>
+
+### Búsqueda en varias fuentes
+
+![Búsqueda simultánea y consulta de calidad con datos de demostración](docs/media/busqueda.png)
+
+### Lista automática
+
+![Lista automática con estados simulados de cola, descarga y revisión](docs/media/lista-automatica.png)
+
+### Descargas y minirreproductor
+
+![Transferencias y reproductor con datos de demostración](docs/media/descargas-reproductor.png)
+
+</details>
+
+## ¿Quieres ayudar?
+
+Prueba la aplicación y abre un [Issue](https://github.com/cesarcan077/SoulMate/issues) con los pasos para reproducir cualquier fallo. Buscamos especialmente pruebas en **Mac Intel y Apple Silicon**. Si te resulta útil, una estrella ayuda a que otras personas encuentren el proyecto.
+
+[Material y textos para compartir SoulMate](PROMOCION.md).
+
 ## Icono de SoulMate
 
 El pájaro original está incluido en el proyecto: [icono PNG](app.png), [icono de Windows ICO](app.ico) y [mascota en alta resolución](ui/mascot-original.png).
