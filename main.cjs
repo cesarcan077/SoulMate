@@ -24,6 +24,7 @@ const preview = process.argv.includes('--preview');
 const smoke = process.argv.includes('--smoke');
 const smokeTrace=stage=>{if(smoke)require('node:fs').appendFileSync(path.join(__dirname,'smoke-trace.log'),stage+'\n');};
 smokeTrace('main-loaded');
+if(smoke)process.on('uncaughtException',e=>{require('node:fs').writeFileSync(path.join(__dirname,'smoke-error.txt'),e.stack||String(e));app.exit(1);});
 if (smoke || preview) app.setPath('userData', path.join(__dirname, 'test-profile'));
 let win, child, base, apiKey, starting, settings, password = '', engineError = '', generation = 0;
 let registering=false;

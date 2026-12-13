@@ -21,7 +21,17 @@ def main():
  archive=output/f'SoulMate-1.0-macOS-{a.arch}-experimental.zip'
  with tempfile.TemporaryDirectory(prefix='soulmate-dmg-') as temp:
   stage=Path(temp);run('/usr/bin/ditto','-x','-k',archive,stage)
-  app=stage/'SoulMate.app';resources=app/'Contents/Resources/app';tools=resources/'tools'
+  app=stage/'SoulMate.app'
+  # Rebuild the app with Electron Packager on the native Mac host. It owns helper
+  # bundle identifiers, executable naming and framework layout for this platform.
+  payload=stage/'public-source';shutil.move(app/'Contents/Resources/app',payload)
+  icon=stage/'soulmate.icns';shutil.copy2(app/'Contents/Resources/soulmate.icns',icon)
+  shutil.rmtree(app)
+  version=json.loads((ROOT/'package.json').read_text())['devDependencies']['electron']
+  run('node',ROOT/'node_modules/@electron/packager/bin/electron-packager.mjs',payload,'SoulMate','--platform=darwin','--arch='+a.arch,'--electron-version='+version,'--out='+str(stage/'native'),'--overwrite','--no-asar','--prune=false','--app-bundle-id=com.griffix.soulmate','--icon='+str(icon),timeout=300)
+  shutil.move(stage/'native'/('SoulMate-darwin-'+a.arch)/'SoulMate.app',app)
+  shutil.rmtree(stage/'native');shutil.rmtree(payload);icon.unlink()
+  resources=app/'Contents/Resources/app';tools=resources/'tools'
   if any(f.suffix.lower() in ['.mp3','.wav','.m4a','.flac','.exe','.pfx','.pem'] for f in (resources/'ui').rglob('*') if f.is_file()):raise SystemExit('Private audio or unsupported binary in public bundle')
   sign(app,stage/'SoulMate-entitlements.plist')
   for tool in ['ffmpeg','ffprobe'] :run(tools/tool,'-version',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
