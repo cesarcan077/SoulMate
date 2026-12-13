@@ -1,0 +1,17 @@
+{
+  "name": "soulmate",
+  "version": "1.0.0",
+  "description": "Cliente de escritorio independiente para Soulseek, con motor slskd",
+  "author": "SoulMate contributors",
+  "license": "AGPL-3.0-only",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . SoulMate --platform=win32 --arch=x64 --out=dist --overwrite --no-asar --icon=app.ico --ignore=^/node_modules --ignore=^/test --ignore=^/screenshots --ignore=^/smoke --ignore=^/prepare.cjs --win32metadata.CompanyName=\"SoulMate\" --win32metadata.FileDescription=\"SoulMate - Cliente de música\" --win32metadata.ProductName=\"SoulMate\"",
+    "package:mac": "python installer/build-macos.py --arch both --output dist"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "@electron/packager": "20.3.0"
+  }
+}

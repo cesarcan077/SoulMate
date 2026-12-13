@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src soul-audio:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SoulMate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="polish.css">
+</head>
+<body>
+  <header class="titlebar"><div class="title-logo"><span class="brand-mark small"><img src="mascot.png" alt=""></span><span>SOULMATE</span><span class="version-tag">VERSION 1.0</span></div><div class="window-actions"><button data-window="minimize" aria-label="Minimizar">−</button><button data-window="maximize" aria-label="Maximizar">□</button><button data-window="close" aria-label="Cerrar">×</button></div></header>
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-mascot" src="mascot.png" alt="Mascota azul de SoulMate"><div class="wordmark">SoulMate</div></div>
+    <div class="sidebar-scroll">
+    <p class="eyebrow">TU ESPACIO</p>
+    <nav>
+      <button class="nav active" data-view="search"><i data-icon="search"></i>Buscar música<span class="key">Ctrl K</span></button>
+      <button class="nav" data-view="downloads"><i data-icon="download"></i>Descargas<span class="count" id="download-count">0</span></button>
+      <button class="nav" data-view="uploads"><i data-icon="upload"></i>Subidas</button>
+      <button class="nav" data-view="rooms"><i data-icon="chat"></i>Salas / Rooms</button>
+      <button class="nav" data-view="settings"><i data-icon="settings"></i>Ajustes</button>
+    </nav>
+    <div class="recent-head"><p class="eyebrow">BÚSQUEDAS RECIENTES</p><button id="clear-history" aria-label="Limpiar historial local" title="Limpiar historial">×</button></div>
+    <div id="history" class="history"><p class="muted tiny">Tus búsquedas aparecerán aquí.</p></div>
+    </div>
+    <div class="sidebar-bottom"><div class="connection"><span class="dot" id="connection-dot"></span><div><strong id="connection-label">Iniciando…</strong><small id="connection-user">Motor local de Soulseek</small></div></div><button id="connection-button" class="connection-button">Configurar cuenta<i data-icon="arrow"></i></button><div class="engine-credit">Motor <strong>slskd</strong> · <button id="source-link">código abierto ↗</button></div></div>
+    <button id="open-about" class="about-nav" type="button"><span aria-hidden="true">ⓘ</span> About</button>
+  </aside>
+  <main>
+    <div class="topline"><span><span class="tiny-dot"></span> TU MÚSICA. A TU MANERA.</span><button class="text-button" id="open-downloads"><i data-icon="folder"></i>Abrir descargas</button></div>
+    <section id="view-search" class="view">
+      <div id="account-banner" class="account-banner" hidden><div><i data-icon="spark"></i><span><strong>Tu colección empieza con una conexión.</strong><small>Introduce tu cuenta de Soulseek para buscar y descargar.</small></span></div><button class="button light" id="setup-account">Conectar mi cuenta<i data-icon="arrow"></i></button></div>
+      <form id="search-form" class="search-box"><i data-icon="search"></i><input id="query" maxlength="200" autocomplete="off" placeholder="Artista, canción o álbum…" aria-label="Buscar artista, canción o álbum"><button class="button primary" id="search-button" type="submit">Buscar<i data-icon="arrow"></i></button></form>
+      <div class="source-tabs" aria-label="Fuente de búsqueda"><button id="source-soulseek" class="selected" type="button"><img src="mascot.png" alt="">Soulseek</button><button id="source-youtube" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3z"/></svg>YouTube</button><span id="source-description">Busca archivos compartidos por la comunidad.</span></div>
+      <div class="filterbar"><div class="format-chips" id="formats"><button data-format="all" class="chip selected">Todo el audio</button><button data-format="mp3" class="chip">MP3</button><button data-format="flac" class="chip">FLAC</button><button data-format="other" class="chip">Otros</button></div><label class="toggle-label"><input type="checkbox" id="free-only">Solo disponibles</label><select id="quality" aria-label="Calidad mínima"><option value="0">Cualquier calidad</option><option value="256">MP3 ≥ 256 kbps</option><option value="320">MP3 320 kbps</option></select></div>
+      <div class="results-heading"><div><h2 id="result-title">Explora a tu ritmo</h2><span id="result-meta" class="muted">Busca algo que te apetezca escuchar.</span></div><div class="result-actions"><button class="text-button" id="stop-search" hidden><i data-icon="stop"></i>Detener</button><select id="sort" aria-label="Ordenar resultados"><option value="best">Mejores fuentes</option><option value="quality">Mayor calidad</option><option value="speed">Mayor velocidad</option><option value="name">Nombre A–Z</option></select></div></div>
+      <div id="results" class="results"></div>
+      <div class="table-footer"><span id="visible-count"></span><span>Las velocidades y la disponibilidad dependen de cada usuario.</span></div>
+    </section>
+    <section id="view-downloads" class="view" hidden><div class="section-heading"><div><p class="eyebrow accent">DE LA RED A TU COLECCIÓN</p><h1>Tus descargas<span class="accent">.</span></h1><p class="subtitle">Cada archivo, cada avance. Todo en su sitio.</p></div><div class="download-clean-actions"><button id="clear-errors" class="button secondary" title="Quita de la lista los errores y las canceladas; conserva los archivos." disabled>Quitar con errores</button><button id="clear-completed" class="button secondary" title="Quita de la lista las descargas completadas. Conserva los archivos de música." disabled>Quitar completadas</button></div></div><div class="transfer-summary" id="transfer-summary"></div><div class="filterbar"><div id="download-filters" class="format-chips"><button class="chip selected" data-filter="all">Todas</button><button class="chip" data-filter="active">En curso</button><button class="chip" data-filter="completed">Completadas</button><button class="chip" data-filter="errors">Con errores</button></div><span id="downloads-folder" class="muted tiny"></span></div><div id="downloads" class="transfers"></div></section>
+    <section id="view-uploads" class="view" hidden><div class="section-heading"><div><p class="eyebrow accent">COMPARTIR TAMBIÉN ES DESCUBRIR</p><h1>De tu colección<br>a la comunidad<span class="accent">.</span></h1><p class="subtitle">Aquí puedes seguir las transferencias de tus archivos compartidos.</p></div></div><div id="upload-summary" class="transfer-summary"></div><p class="subtitle">Bytes de audio enviados. Total registrado desde que se activó el contador, incluido el historial disponible.</p><div id="upload-users"></div><div id="uploads" class="transfers"></div><button id="manage-shares" class="button secondary">Gestionar carpetas compartidas<i data-icon="folder"></i></button></section>
+    <section id="view-settings" class="view" hidden><div class="section-heading"><div><p class="eyebrow accent">HECHO A TU MEDIDA</p><h1>Tu espacio, tus reglas<span class="accent">.</span></h1><p class="subtitle">Cuenta, carpetas y preferencias de transferencia.</p></div></div><form id="settings-form"><div class="settings-card"><div class="card-title"><span class="step-number">01</span><div><h2>Cuenta de Soulseek</h2><p>Tus credenciales se usan para conectar a la red Soulseek.</p></div></div><div class="form-grid"><label>Nombre de usuario<input id="username" maxlength="30" autocomplete="username" placeholder="Tu nombre en la comunidad"></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" placeholder="Introduce tu contraseña"></label></div><label class="check-line"><input type="checkbox" id="remember">Recordar contraseña en este usuario de Windows</label><p class="form-note">Se guarda cifrada con la protección de Windows. Cierra la sesión de SoulseekQt antes de conectar aquí con la misma cuenta.</p></div><div class="settings-card"><div class="card-title"><span class="step-number">02</span><div><h2>Tu carpeta de descargas</h2><p>Los archivos terminados se guardarán aquí.</p></div></div><div class="folder-picker"><code id="download-path"></code><button type="button" id="pick-downloads" class="button secondary">Elegir carpeta<i data-icon="folder"></i></button></div></div><div class="settings-card"><div class="card-title"><span class="step-number">03</span><div><h2>Comparte tu colección</h2><p>Solo se comparten las carpetas que añadas expresamente.</p></div></div><div id="share-list"></div><div class="sharing-bottom"><button type="button" id="add-share" class="button secondary"><i data-icon="plus"></i>Añadir carpeta</button><label class="limit-label">Límite de subida <input id="upload-limit" type="number" min="1" max="100000" value="1000"> KB/s</label></div></div><div class="savebar"><p>Guardar reinicia el motor e interrumpe las transferencias en curso.</p><button class="button primary" id="save-settings" type="submit">Guardar ajustes<i data-icon="check"></i></button></div></form><div class="about-card"><div><strong>SoulMate <span class="muted">1.0.0 · Escritorio</span></strong><p>Cliente independiente. No modifica SoulseekQt ni importa sus colas.</p></div><button class="text-button" id="open-data">Abrir datos locales<i data-icon="folder"></i></button></div></section>
+    <section id="view-browse" class="view" hidden><div class="section-heading"><div><p class="eyebrow accent">COLECCIONES DE LA COMUNIDAD</p><h1 id="browse-title">Explorar usuario<span class="accent">.</span></h1><p class="subtitle">Selecciona una carpeta para descubrir sus archivos.</p></div><button id="back-search" class="button secondary">Volver a la búsqueda</button></div><div id="browse-results"></div></section>
+  <section id="view-rooms" class="view" hidden><div class="section-heading"><div><p class="eyebrow accent">LA COMUNIDAD EN DIRECTO</p><h1>Salas / Rooms</h1><p class="subtitle">Entra en una sala para leer y conversar.</p></div><button id="rooms-refresh" class="button secondary">Actualizar salas</button></div><p id="rooms-status" role="status"></p><div class="rooms-layout"><aside><input id="rooms-filter" placeholder="Filtrar salas…" aria-label="Filtrar salas"><div id="rooms-list"></div></aside><div class="room-chat"><header><strong id="room-title">Elige una sala</strong><span id="room-users"></span><button id="room-leave" class="button secondary" hidden>Salir de la sala</button></header><div id="room-messages" role="log" aria-live="polite"></div><form id="room-form"><textarea id="room-compose" maxlength="2000" placeholder="Escribe un mensaje…" aria-label="Mensaje" disabled></textarea><button id="room-send" class="button" disabled>Enviar</button></form></div></div></section>
+  </main>
+  <footer class="statusbar"><span id="status-text">Iniciando el motor local…</span><span id="preview-label" hidden>DEMOSTRACIÓN · DATOS DE EJEMPLO</span><span>SOULMATE <span class="status-slash">/</span> <span id="platform-label">WINDOWS</span></span></footer>
+  <div id="toast" role="status" hidden></div>
+
+  <script src="locale-en.js"></script>
+  <script src="batch-core.js"></script>
+  <script src="app.js"></script>
+  <script src="account.js"></script>
+  <script src="player.js"></script>
+  <script src="about.js"></script>
+  <script src="audio-quality.js"></script>
+  <script src="youtube.js"></script>
+  <script src="multi-search-core.js"></script>
+  <script src="multi-search.js"></script>
+  <script src="albums.js"></script>
+  <script src="community.js"></script>
+  <script src="private-chat.js"></script>
+  <script src="batch.js"></script>
+  <script src="i18n.js"></script>
+</body></html>

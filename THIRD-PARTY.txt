@@ -1,0 +1,34 @@
+SoulMate — cliente de escritorio independiente, no afiliado a Soulseek ni
+a los autores de slskd.
+
+Motor: slskd 0.26.2 (sin modificar).
+Copyright (c) JP Dillingham y colaboradores de slskd.
+Licencia: AGPL-3.0 con términos adicionales del proyecto, reproducida en
+engine/LICENSE. El motor mantiene su nombre y su identificación originales.
+Fuente de la versión: https://github.com/slskd/slskd/tree/0.26.2
+Publicación: https://github.com/slskd/slskd/releases/tag/0.26.2
+ZIP oficial SHA-256:
+ffe186ecbedce15bf19b6a690c6213c669f34acc793ef53aa92390a5cd9c48f0
+
+Electron 45.4.1 — licencia MIT y licencias de Chromium, Node.js y terceros,
+incluidas en LICENSE.electron.txt y LICENSES.chromium.html del paquete.
+https://github.com/electron/electron/tree/v45.4.1
+
+La interfaz no usa fuentes, imágenes, analítica ni scripts remotos.
+
+yt-dlp 2026.10.26 — ejecutable oficial sin modificar.
+Licencia del proyecto: Unlicense; véase tools/yt-dlp-LICENSE.txt.
+Fuente y publicación: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.10.26
+SHA-256 del ejecutable:
+f5389d3698ecde4ef06f4e6b1ce0294fe9ac1396228c8990b8d3416d6d177a7d
+La extracción puede ejecutar los componentes JavaScript incluidos en yt-dlp,
+usando el runtime Node de Electron. No se importan cookies de navegadores.
+El instalador 1.0 incluye FFmpeg 9.1 essentials_build de gyan.dev y FFprobe, sin modificar.
+Licencia GPLv3: tools/ffmpeg-LICENSE.txt. Versión y configuración: tools/ffmpeg-README.txt.
+Fuente correspondiente: https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+Distribución: https://www.gyan.dev/ffmpeg/builds/
+
+Tipografía de la marca: Racing Sans One (Google Fonts), SIL Open Font License.
+La licencia completa se incluye en ui/fonts/RacingSansOne-OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/racingsansone
+La mascota azul es una ilustración original generada para SoulMate.

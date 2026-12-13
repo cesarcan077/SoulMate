@@ -1,0 +1,29 @@
+SOULMATE PARA CHROME — INSTALACIÓN
+
+1. Cierra y vuelve a abrir la versión actualizada de SoulMate.
+2. En Chrome, abre chrome://extensions
+3. Activa «Modo de desarrollador» (arriba a la derecha).
+4. Pulsa «Cargar descomprimida».
+5. Selecciona esta carpeta, la que contiene manifest.json.
+6. Recarga las pestañas de YouTube que ya estuvieran abiertas.
+
+En un vídeo de YouTube o un Short verás «+ SoulMate», abajo a la derecha.
+Al pulsarlo, SoulMate añade su audio a Descargas y lo convierte a MP3.
+La confirmación indica que está en la cola; el progreso se consulta en SoulMate.
+Solo debes descargar contenido para el que tengas autorización.
+
+SoulMate debe permanecer abierto. Si no conecta, reinícialo y vuelve a pulsar +.
+Si YouTube rechaza el vídeo, el botón mostrará el error. No descarga listas completas,
+no envía mensajes, no lee cookies ni contraseñas y no requiere iniciar sesión en Soulseek.
+La extensión se comunica únicamente con el receptor local de SoulMate.
+No está publicada en Chrome Web Store.
+
+Para desinstalar: chrome://extensions > SoulMate · YouTube > Quitar.
+
+ACTUALIZACIÓN 0.1.1
+Corrige el cambio de vídeo dentro de YouTube sin pulsar F5.
+Si ya la tienes instalada: abre chrome://extensions (o brave://extensions), pulsa
+el botón circular de recargar de SoulMate · YouTube y recarga una sola vez las
+pestañas de YouTube que ya estaban abiertas. Después puedes cambiar de vídeo
+o de Short y pulsar + SoulMate sin volver a recargar la página.
+No hace falta reiniciar SoulMate para esta actualización de la extensión.

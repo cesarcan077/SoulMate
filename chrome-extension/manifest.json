@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "SoulMate · YouTube",
+  "version": "0.1.1",
+  "description": "Envía el vídeo de YouTube a la cola MP3 de SoulMate mediante el botón +.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsfGxpad/0sdeKqvPdyva/7ppfgRMYzZKS5zmicGgxGMo2NlvUJ5g5HrcUhnoKE+ki7eIv/yRUXvISmqSJ/6SFxFpicbrRMxYi7A47k2XJDt7hU6uWrBl7hwh9PpgCd+6QKbxbOMHfktvmjzcIY0CfjW2jbzln8uowZNW1rFt/L4mCvyMGaB19LmhH96G4h65WPXql/GHFBhq0Htx1VYLZ0AbvE45q0F2IPuMyVl7ojAinqNZArPX6hgIIBqpqQdDh1FP+pKOfb+m6LPBwI3hASerGVJeBFPQ0Nmh5I9K/JwN3cSm4hSut9wQOwKTQBsgPRCYQQjDKtJgUq2M5sZ9YQIDAQAB",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
