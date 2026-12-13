@@ -1,8 +1,12 @@
 # SoulMate
 
-<img src="ui/mascot.png" width="160" alt="Mascota azul de SoulMate">
+<img src="app.png" width="160" alt="Icono del pájaro azul de SoulMate">
 
 Cliente de música de escritorio creado por **GRIFFIX**, con interfaz azul y una mascota original. Desarrollado con Electron y el motor independiente slskd.
+
+## Icono de SoulMate
+
+El pájaro original está incluido en el proyecto: [icono PNG](app.png), [icono de Windows ICO](app.ico) y [mascota en alta resolución](ui/mascot-original.png).
 
 ## Estado
 
