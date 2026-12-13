@@ -4,6 +4,14 @@
 
 Cliente de música de escritorio creado por **GRIFFIX**, con interfaz azul y una mascota original. Desarrollado con Electron y el motor independiente slskd.
 
+## Descargar
+
+**[Windows — instalador EXE](https://github.com/cesarcan077/SoulMate/releases/latest/download/SoulMate-1.0-Setup.exe)** · **[Mac M1 y posteriores — DMG](https://github.com/cesarcan077/SoulMate/releases/latest/download/SoulMate-1.0-macOS-arm64.dmg)** · **[Mac Intel — DMG](https://github.com/cesarcan077/SoulMate/releases/latest/download/SoulMate-1.0-macOS-x64.dmg)**
+
+[Notas de la versión y todas las descargas](https://github.com/cesarcan077/SoulMate/releases/latest) · [Sumas SHA-256](https://github.com/cesarcan077/SoulMate/releases/latest/download/SHA256SUMS.txt).
+
+En Mac, abre el DMG y arrastra SoulMate a Aplicaciones. Las versiones Mac son experimentales: han pasado pruebas nativas en GitHub Actions y siguen pendientes de validación en equipos de usuarios. Los paquetes no tienen firma comercial de Windows ni Developer ID/notarización de Apple; el sistema puede advertirlo o bloquear su primera apertura.
+
 ## Icono de SoulMate
 
 El pájaro original está incluido en el proyecto: [icono PNG](app.png), [icono de Windows ICO](app.ico) y [mascota en alta resolución](ui/mascot-original.png).
@@ -11,8 +19,8 @@ El pájaro original está incluido en el proyecto: [icono PNG](app.png), [icono 
 ## Estado
 
 - **Windows:** versión de desarrollo funcional.
-- **macOS Apple Silicon e Intel:** paquetes experimentales; falta validación en un Mac físico. El script de empaquetado está incluido.
-- **Versión:** 1.0.0. No hay un instalador público firmado en este repositorio.
+- **macOS Apple Silicon e Intel:** DMG experimentales con pruebas nativas de herramientas e interfaz. El script de empaquetado está incluido.
+- **Versión:** 1.0.0. Instaladores públicos disponibles en Releases, sin firma comercial.
 
 ## Funciones
 
