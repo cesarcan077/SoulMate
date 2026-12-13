@@ -6,7 +6,7 @@ test('resolves the exact completed event, including renamed collisions',async t=
   t.after(()=>fs.rm(root,{recursive:true,force:true}));
   const file=path.join(root,'track (2).mp3');await fs.writeFile(file,'audio');
   const result=await resolveDownloadedFile({id:'completed',filename:'remote\\track.mp3',state:'Completed, Succeeded',size:5},root,[{data:JSON.stringify({transfer:{id:'completed'},localFilename:file})}]);
-  assert.equal(result,file);
+  assert.equal(result,await fs.realpath(file));
 });
 test('does not open unfinished downloads, unrelated files or traversal paths',async t=>{
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'soul-media-'));
