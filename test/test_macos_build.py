@@ -16,6 +16,12 @@ class MacBuildTests(unittest.TestCase):
   self.assertNotIn('sudo ',script)
   self.assertNotIn('xattr ',script)
   self.assertNotIn('spctl ',script)
+ def test_entrypoint_relative_dependencies_are_packaged(self):
+  import re
+  files=set(module.source_files())
+  main=(module.ROOT/'main.cjs').read_text(encoding='utf-8')
+  for dependency in re.findall(r"require\(['\"](\./[^'\"]+)['\"]\)",main):
+   self.assertIn((module.ROOT/dependency).resolve(),files,dependency)
  def test_source_has_no_profile_or_windows_binaries(self):
   files=module.source_files()
   self.assertTrue(any(f.name=='platform.cjs' for f in files))

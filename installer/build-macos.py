@@ -35,7 +35,7 @@ def add(out,name,data,mode=0o644):
 
 def source_files():
     files=[f for f in ROOT.glob('*.cjs') if f.name!='prepare.cjs']
-    files += [ROOT/n for n in ['package.json','README.md','LICENSE','app.png'] if (ROOT/n).is_file()]
+    files += [ROOT/n for n in ['package.json','browser-bridge-config.json','README.md','LICENSE','THIRD-PARTY.txt','app.png'] if (ROOT/n).is_file()]
     for directory in ['ui','chrome-extension']:
         files += [f for f in (ROOT/directory).rglob('*') if f.is_file()]
     return files
