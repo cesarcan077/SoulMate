@@ -27,7 +27,10 @@ def main():
   for tool in ['ffmpeg','ffprobe'] :run(tools/tool,'-version',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   run(tools/'yt-dlp','--version');run(resources/'engine/slskd','--version')
   env={**os.environ,'SOULMATE_TEST_TOOLS':str(tools)}
-  run('node','--test',*sorted((ROOT/'test').glob('*.test.cjs')),env=env,timeout=180)
+  tests=subprocess.run(['node','--test','--test-concurrency=1',*map(str,sorted((ROOT/'test').glob('*.test.cjs')))],env=env,capture_output=True,text=True,timeout=180)
+  (output/f'native-tests-{a.arch}.log').write_text(tests.stdout+'\n'+tests.stderr)
+  print(tests.stdout,flush=True)
+  if tests.returncode:print(tests.stderr,flush=True);raise SystemExit('Native tests failed: '+str(tests.returncode))
   run(sys.executable,'-m','unittest','discover','-s',ROOT/'test','-p','test_*.py')
   binary=app/'Contents/MacOS/SoulMate'
   result=run(binary,'--smoke','--preview',cwd=stage,timeout=120)
